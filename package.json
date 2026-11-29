@@ -1,0 +1,54 @@
+{
+  "name": "@infergate/media",
+  "version": "1.0.0",
+  "description": "MCP-коннектор Infergate: картинки, видео, озвучка, музыка, расшифровка аудио и поиск по документам для Claude, Codex, Cursor и других AI-агентов",
+  "type": "module",
+  "main": "server/index.js",
+  "bin": {
+    "infergate-media": "server/index.js"
+  },
+  "files": [
+    "server",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node scripts/smoke-test.mjs",
+    "build:mcpb": "node scripts/build-mcpb.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "infergate",
+    "claude",
+    "codex",
+    "cursor",
+    "image-generation",
+    "video-generation",
+    "text-to-speech",
+    "speech-to-text",
+    "rag"
+  ],
+  "homepage": "https://github.com/alvec7/infergate-media#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alvec7/infergate-media.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alvec7/infergate-media/issues"
+  },
+  "author": "Infergate (https://infergate.ru)",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}

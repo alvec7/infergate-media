@@ -1,0 +1,11 @@
+name: Идея или пожелание
+description: Новый инструмент, модель или улучшение
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Что вы хотите делать с помощью коннектора
+      description: Опишите задачу своими словами — так нам проще понять, что именно нужно
+    validations:
+      required: true

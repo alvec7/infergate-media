@@ -1,0 +1,111 @@
+{
+  "manifest_version": "0.3",
+  "name": "infergate-media",
+  "display_name": "Infergate Media",
+  "version": "1.0.0",
+  "description": "Картинки, видео, озвучка, музыка, расшифровка аудио и поиск по документам через API Infergate.",
+  "long_description": "Коннектор даёт Claude доступ к моделям генерации изображений, видео, речи и музыки, к распознаванию речи и к поиску по смыслу в ваших документах через один ключ Infergate. Готовые файлы сохраняются в папку на вашем компьютере. Оплата — с рублёвого баланса Infergate по ценам каталога infergate.ru/models.",
+  "author": {
+    "name": "Infergate",
+    "url": "https://infergate.ru"
+  },
+  "homepage": "https://github.com/alvec7/infergate-media",
+  "documentation": "https://github.com/alvec7/infergate-media#readme",
+  "support": "https://github.com/alvec7/infergate-media/issues",
+  "license": "MIT",
+  "keywords": [
+    "infergate",
+    "images",
+    "video",
+    "speech",
+    "music",
+    "transcription",
+    "search"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "INFERGATE_API_KEY": "${user_config.api_key}",
+        "INFERGATE_OUTPUT_DIR": "${user_config.output_dir}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "list_models",
+      "description": "Каталог моделей Infergate с фильтрами"
+    },
+    {
+      "name": "list_image_models",
+      "description": "Модели генерации изображений с ценами"
+    },
+    {
+      "name": "list_video_models",
+      "description": "Модели генерации видео с ценами"
+    },
+    {
+      "name": "generate_image",
+      "description": "Сгенерировать изображение и сохранить на диск"
+    },
+    {
+      "name": "generate_video",
+      "description": "Сгенерировать видео и скачать MP4"
+    },
+    {
+      "name": "check_video",
+      "description": "Проверить статус генерации видео и скачать результат"
+    },
+    {
+      "name": "generate_speech",
+      "description": "Озвучить текст (ElevenLabs, Fish Audio и др.)"
+    },
+    {
+      "name": "generate_music",
+      "description": "Сгенерировать музыку (Google Lyria)"
+    },
+    {
+      "name": "transcribe_audio",
+      "description": "Расшифровать аудио в текст, с таймкодами по желанию"
+    },
+    {
+      "name": "index_documents",
+      "description": "Проиндексировать папку с документами для поиска по смыслу"
+    },
+    {
+      "name": "search_documents",
+      "description": "Найти в документах фрагменты по смыслу"
+    }
+  ],
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "API-ключ Infergate",
+      "description": "Ключ sk-… из личного кабинета infergate.ru, раздел «API-ключи»",
+      "sensitive": true,
+      "required": true
+    },
+    "output_dir": {
+      "type": "directory",
+      "title": "Папка для результатов",
+      "description": "Куда сохранять картинки, видео и аудио",
+      "default": "${HOME}/Infergate-media",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}

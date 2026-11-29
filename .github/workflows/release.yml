@@ -1,0 +1,32 @@
+# Публикация по тегу: создайте релиз на GitHub с тегом vX.Y.Z —
+# пакет уйдёт в npm, а файл .mcpb прикрепится к релизу.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Версия в теге совпадает с package.json
+        run: test "${{ github.event.release.tag_name }}" = "v$(node -p "require('./package.json').version")"
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:mcpb
+      - run: gh release upload "${{ github.event.release.tag_name }}" dist/*.mcpb --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

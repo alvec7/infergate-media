@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Вопросы по балансу, ключам и ценам
+    url: https://infergate.ru
+    about: Эти вопросы решает поддержка Infergate, а не репозиторий коннектора

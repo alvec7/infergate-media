@@ -1,0 +1,35 @@
+name: Ошибка
+description: Коннектор работает не так, как описано
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Никогда не вставляйте сюда свой API-ключ Infergate."
+  - type: input
+    id: agent
+    attributes:
+      label: Агент и его версия
+      placeholder: Claude Desktop 1.2, Codex 0.40, Cursor 2.0…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Версия коннектора
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Операционная система
+      options: [macOS, Windows, Linux]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Что случилось
+      description: Что вы попросили агента сделать, какой ответ или ошибку получили и чего ожидали
+    validations:
+      required: true
