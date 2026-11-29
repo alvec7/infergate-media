@@ -20,7 +20,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -47,7 +47,7 @@ jobs:
       - name: Нет секрета NPM_TOKEN — пропускаем
         if: env.HAS_NPM_TOKEN != 'true'
         run: echo "::notice::NPM_TOKEN не задан, публикация в npm пропущена. Запустите workflow вручную после добавления секрета."
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.HAS_NPM_TOKEN == 'true'
         with:
           ref: ${{ env.TAG }}
