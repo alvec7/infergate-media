@@ -11,7 +11,7 @@ fs.rmSync(stage, { recursive: true, force: true });
 fs.mkdirSync(stage, { recursive: true });
 
 fs.cpSync(path.join(root, "server"), path.join(stage, "server"), { recursive: true });
-for (const f of ["README.md", "LICENSE", "package-lock.json"]) fs.copyFileSync(path.join(root, f), path.join(stage, f));
+for (const f of ["README.md", "LICENSE", "package-lock.json", "icon.png"]) fs.copyFileSync(path.join(root, f), path.join(stage, f));
 
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
 manifest.version = pkg.version; // keep versions in sync

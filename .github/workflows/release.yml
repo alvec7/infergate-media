@@ -1,32 +1,69 @@
-# Публикация по тегу: создайте релиз на GitHub с тегом vX.Y.Z —
-# пакет уйдёт в npm, а файл .mcpb прикрепится к релизу.
 name: Release
 
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Тег релиза для публикации в npm, например v1.0.0"
+        required: true
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
 
 jobs:
-  publish:
+  mcpb:
+    name: Расширение .mcpb
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          registry-url: https://registry.npmjs.org
       - name: Версия в теге совпадает с package.json
         run: test "${{ github.event.release.tag_name }}" = "v$(node -p "require('./package.json').version")"
       - run: npm ci
       - run: npm test
       - run: npm run build:mcpb
-      - run: gh release upload "${{ github.event.release.tag_name }}" dist/*.mcpb --clobber
+      - name: Прикрепить .mcpb к релизу
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/*.mcpb --clobber
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: npm publish --provenance --access public
+
+  npm:
+    name: Публикация в npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
+      HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
+    steps:
+      - name: Нет секрета NPM_TOKEN — пропускаем
+        if: env.HAS_NPM_TOKEN != 'true'
+        run: echo "::notice::NPM_TOKEN не задан, публикация в npm пропущена. Запустите workflow вручную после добавления секрета."
+      - uses: actions/checkout@v4
+        if: env.HAS_NPM_TOKEN == 'true'
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-node@v4
+        if: env.HAS_NPM_TOKEN == 'true'
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Версия в теге совпадает с package.json
+        if: env.HAS_NPM_TOKEN == 'true'
+        run: test "$TAG" = "v$(node -p "require('./package.json').version")"
+      - if: env.HAS_NPM_TOKEN == 'true'
+        run: npm ci
+      - if: env.HAS_NPM_TOKEN == 'true'
+        run: npm test
+      - if: env.HAS_NPM_TOKEN == 'true'
+        run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

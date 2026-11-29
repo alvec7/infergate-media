@@ -13,6 +13,10 @@
   "documentation": "https://github.com/alvec7/infergate-media#readme",
   "support": "https://github.com/alvec7/infergate-media/issues",
   "license": "MIT",
+  "icon": "icon.png",
+  "privacy_policies": [
+    "https://infergate.ru/privacy"
+  ],
   "keywords": [
     "infergate",
     "images",

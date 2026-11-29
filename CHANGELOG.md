@@ -11,3 +11,4 @@
 - Поиск по документам: `index_documents`, `search_documents` (эмбеддинги + реранкинг).
 - Каталог моделей: `list_models`.
 - Ключ отправляется только на адрес API Infergate.
+- Расширение Claude Desktop (`.mcpb`) с иконкой Infergate и ссылкой на политику конфиденциальности.
